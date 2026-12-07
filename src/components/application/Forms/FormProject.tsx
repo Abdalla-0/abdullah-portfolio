@@ -54,6 +54,7 @@ const FormProject = ({
       stack: project?.stack ?? "",
       previewLink: project?.previewLink ?? "",
       githubLink: project?.githubLink ?? "",
+      figmaLink: project?.figmaLink ?? "",
       image: null,
       gallery: [],
       isPublished: project?.isPublished ?? false,
@@ -76,10 +77,10 @@ const FormProject = ({
   const t = useTranslations();
 
   const [previewUrl, setPreviewUrl] = useState<string | null>(
-    project?.image || null
+    project?.image || null,
   );
   const [previewUrls, setPreviewUrls] = useState<string[]>(
-    project?.gallery?.map((img) => img.url) || []
+    project?.gallery?.map((img) => img.url) || [],
   );
   const [imagesData, setImagesData] = useState<
     { file: File | null; order?: number }[]
@@ -129,11 +130,11 @@ const FormProject = ({
           formData.append(`translations[${i}][title]`, t.title ?? "");
           formData.append(
             `translations[${i}][description]`,
-            t.description ?? ""
+            t.description ?? "",
           );
           formData.append(
             `translations[${i}][editorContent]`,
-            t.editorContent ?? ""
+            t.editorContent ?? "",
           );
           formData.append(`translations[${i}][tag]`, t.tag ?? "");
         });
@@ -155,7 +156,7 @@ const FormProject = ({
       // router.push(`/${locale}/${Routes.DASHBOARD}/${Routes.PROJECTS}`);
     } catch (error) {
       toast.error(
-        `Error ${type === "new" ? "adding" : "updating"} Project! ${error}`
+        `Error ${type === "new" ? "adding" : "updating"} Project! ${error}`,
       );
     }
   };
@@ -245,6 +246,13 @@ const FormProject = ({
             register={register}
             placeholder="Stack"
             error={errors.stack?.message}
+          />
+          <InputComponent
+            label="Figma Link"
+            name="figmaLink"
+            register={register}
+            placeholder="Preview Link"
+            error={errors.previewLink?.message}
           />
           <InputComponent
             label="Preview Link"

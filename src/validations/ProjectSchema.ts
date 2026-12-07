@@ -9,6 +9,7 @@ const getSharedValidations = () => {
     stack: z.string().trim().min(1, { message: "Satck is required" }),
     previewLink: z.string().trim().optional(),
     githubLink: z.string().trim().optional(),
+    figmaLink: z.string().trim().optional(),
     gallery: z.array(imageSchema(true)).optional(),
     isPublished: z.boolean(),
   };

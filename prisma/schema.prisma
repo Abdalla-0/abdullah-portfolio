@@ -15,6 +15,7 @@ model Project {
   isPublished  Boolean              @default(false)
   stack        String
   githubLink   String?
+  figmaLink    String?
   previewLink  String?
   likes        Int?                 @default(0)
   createdAt    DateTime             @default(now())
