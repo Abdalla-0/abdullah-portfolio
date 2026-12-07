@@ -105,6 +105,7 @@ export const actionNewProject = async (formData: FormData) => {
     editorContent: formData.get("editorContent"),
     stack: formData.get("stack"),
     previewLink: formData.get("previewLink"),
+    figmaLink: formData.get("figmaLink"),
     githubLink: formData.get("githubLink"),
     image: formData.get("image"),
     gallery: formData.getAll("gallery"),
@@ -178,6 +179,7 @@ export const actionNewProject = async (formData: FormData) => {
           role: data.role,
           stack: data.stack,
           previewLink: data.previewLink,
+          figmaLink: data.figmaLink,
           githubLink: data.githubLink,
           isPublished: data.isPublished,
           gallery: {
@@ -230,6 +232,7 @@ export const actionUpdateProject = async (
     editorContent: formData.get("editorContent"),
     stack: formData.get("stack"),
     previewLink: formData.get("previewLink"),
+    figmaLink: formData.get("figmaLink"),
     githubLink: formData.get("githubLink"),
     image: formData.get("image"),
     gallery: formData.getAll("gallery"),
@@ -331,6 +334,7 @@ export const actionUpdateProject = async (
         stack: data.stack,
         previewLink: data.previewLink,
         githubLink: data.githubLink,
+        figmaLink: data.figmaLink,
         isPublished: data.isPublished,
         ...(imageUrl && { image: imageUrl }),
         gallery: {

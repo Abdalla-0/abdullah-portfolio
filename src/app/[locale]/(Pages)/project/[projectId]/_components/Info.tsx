@@ -16,6 +16,18 @@ const Info = ({ project }: { project: ProjectWithRelations }) => {
         <h3 className="text-2xl font-semibold">{t("role")}</h3>
         <p>{project.role}</p>
       </div>
+      {project.figmaLink && (
+        <div>
+          <h3 className="text-2xl font-semibold">{t("figmaLink")}</h3>
+          <Link
+            href={project.figmaLink as string}
+            target="_blank"
+            className="underline text-primary break-words"
+          >
+            {t("figma")}
+          </Link>
+        </div>
+      )}
       {project.githubLink !== "empty" && (
         <div>
           <h3 className="text-2xl font-semibold">{t("githubLink")}</h3>

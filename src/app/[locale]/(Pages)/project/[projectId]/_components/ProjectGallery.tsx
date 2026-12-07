@@ -23,7 +23,7 @@ const ProjectGallery = ({ project }: { project: ProjectWithRelations }) => {
         width={0}
         height={0}
         sizes="auto"
-        className="w-full h-[300px] object-cover"
+        className="size-full min-h-[300px] object-contain"
       />
       <div className="w-full bg-gray-200 element-center mt-3">
         <Dialog>

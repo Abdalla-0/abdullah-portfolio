@@ -39,6 +39,8 @@
       "stack": "Stack",
       "role": "Role",
       "githubLink": "Github",
+      "figmaLink": "Figma Preview",
+      "figma": "Figma",
       "livePreview": "Live Preview"
     },
     "gallery": {
